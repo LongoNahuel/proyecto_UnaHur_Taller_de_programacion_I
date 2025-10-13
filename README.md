@@ -86,9 +86,9 @@ Simplemente ingresá el número de la opción que querés usar.
 proyecto_UnaHur_Taller_de_programacion_I/
 │
 ├── proyecto.ipynb          # Notebook principal con todo el código
-├── requirements.txt        # Dependencias (si es necesario)
+├── requirements.txt        # Dependencias
 ├── productos.json          # Se genera al ejecutar el Módulo 2
-└── ventas.csv             # Se genera al ejecutar el Módulo 3
+└── ventas.csv              # Se genera al ejecutar el Módulo 3
 ```
 
 ## Detalles técnicos
