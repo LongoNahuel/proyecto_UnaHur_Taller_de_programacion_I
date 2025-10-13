@@ -42,13 +42,13 @@ El sistema incluye:
 
 El proyecto cumple con todos los requisitos pedidos por la cátedra:
 
-✅ Uso de bucles `for`  
-✅ Uso de bucles `while`  
-✅ Diccionarios  
-✅ Condicionales `if/elif/else`  
-✅ Manejo de archivos (JSON y CSV)  
-✅ Funciones modulares  
-✅ Comentarios y documentación
+ Uso de bucles `for`  
+ Uso de bucles `while`  
+ Diccionarios  
+ Condicionales `if/elif/else`  
+ Manejo de archivos (JSON y CSV)  
+ Funciones modulares  
+ Comentarios y documentación
 
 ## Cómo usar el programa
 
