@@ -212,6 +212,161 @@ def analizar_ventas():
 analizar_ventas()
 
 # ============================================================================
+# MÓDULO 5B: Generación de Informe de Ventas
+# ============================================================================
+print("MÓDULO 5B: Generación de Informe de Ventas")
+print("-" * 80)
+
+def generar_informe_ventas():
+    """
+    Genera un informe detallado de ventas en formato TXT.
+    
+    Demuestra:
+        - Lectura de archivos CSV
+        - Procesamiento con bucles FOR
+        - Uso de diccionarios para acumular datos
+        - Escritura de archivos de texto
+        - Formateo de información
+    """
+    try:
+        # Leer archivo de ventas
+        with open('ventas.csv', 'r', encoding='utf-8') as archivo:
+            lector = csv.DictReader(archivo)
+            ventas = list(lector)
+        
+        # Variables para estadísticas
+        total_ventas = 0
+        cantidad_total_productos = 0
+        ventas_por_producto = {}
+        ventas_por_familia = {}
+        
+        # Cargar productos para obtener familias
+        productos_lista = cargar_productos()
+        productos_dict = {p['nombre']: p for p in productos_lista}
+        
+        # BUCLE FOR: Procesar cada venta
+        for venta in ventas:
+            cantidad = int(venta['cantidad'])
+            precio = float(venta['precio_unitario'])
+            subtotal = cantidad * precio
+            total_ventas += subtotal
+            cantidad_total_productos += cantidad
+            
+            producto = venta['producto']
+            
+            # Acumular por producto
+            if producto in ventas_por_producto:
+                ventas_por_producto[producto]['cantidad'] += cantidad
+                ventas_por_producto[producto]['total'] += subtotal
+                ventas_por_producto[producto]['registros'] += 1
+            else:
+                ventas_por_producto[producto] = {
+                    'cantidad': cantidad,
+                    'total': subtotal,
+                    'registros': 1
+                }
+            
+            # Acumular por familia
+            if producto in productos_dict:
+                familia = productos_dict[producto]['familia']
+                if familia in ventas_por_familia:
+                    ventas_por_familia[familia]['total'] += subtotal
+                    ventas_por_familia[familia]['cantidad'] += cantidad
+                else:
+                    ventas_por_familia[familia] = {
+                        'total': subtotal,
+                        'cantidad': cantidad
+                    }
+        
+        # Top 5 productos más vendidos
+        top_productos = sorted(ventas_por_producto.items(), 
+                              key=lambda x: x[1]['cantidad'], 
+                              reverse=True)[:5]
+        
+        # Generar informe en archivo TXT
+        fecha_actual = datetime.now().strftime("%d/%m/%Y %H:%M:%S")
+        
+        with open('informe_ventas.txt', 'w', encoding='utf-8') as informe:
+            informe.write("=" * 80 + "\n")
+            informe.write("INFORME DE VENTAS - SISTEMA eCOMMERCE\n".center(80))
+            informe.write("Seguridad Electrónica\n".center(80))
+            informe.write("=" * 80 + "\n\n")
+            informe.write(f"Fecha de generación: {fecha_actual}\n")
+            informe.write(f"Proyecto: Taller de Programación I - UNaHur\n")
+            informe.write("\n" + "=" * 80 + "\n")
+            informe.write("RESUMEN GENERAL DE VENTAS\n")
+            informe.write("=" * 80 + "\n\n")
+            
+            informe.write(f"Total de registros de ventas:     {len(ventas):>10}\n")
+            informe.write(f"Cantidad total de productos:      {cantidad_total_productos:>10} unidades\n")
+            informe.write(f"Monto total vendido:              ${total_ventas:>10,.2f}\n")
+            informe.write(f"Promedio por venta:               ${total_ventas/len(ventas):>10,.2f}\n")
+            informe.write(f"Promedio por producto vendido:    ${total_ventas/cantidad_total_productos:>10,.2f}\n")
+            
+            informe.write("\n" + "=" * 80 + "\n")
+            informe.write("VENTAS POR FAMILIA DE PRODUCTOS\n")
+            informe.write("=" * 80 + "\n\n")
+            
+            for familia, datos in sorted(ventas_por_familia.items()):
+                porcentaje = (datos['total'] / total_ventas) * 100
+                informe.write(f"{familia}:\n")
+                informe.write(f"  Monto total:      ${datos['total']:>15,.2f} ({porcentaje:>5.1f}%)\n")
+                informe.write(f"  Unidades vendidas: {datos['cantidad']:>14} unidades\n\n")
+            
+            informe.write("=" * 80 + "\n")
+            informe.write("TOP 5 PRODUCTOS MÁS VENDIDOS\n")
+            informe.write("=" * 80 + "\n\n")
+            
+            for i, (producto, datos) in enumerate(top_productos, 1):
+                informe.write(f"{i}. {producto}\n")
+                informe.write(f"   Cantidad vendida:     {datos['cantidad']:>6} unidades\n")
+                informe.write(f"   Monto total:          ${datos['total']:>10,.2f}\n")
+                informe.write(f"   Cantidad de ventas:     {datos['registros']:>6} registros\n")
+                informe.write(f"   Promedio por venta:   ${datos['total']/datos['registros']:>10,.2f}\n")
+                informe.write("\n")
+            
+            informe.write("=" * 80 + "\n")
+            informe.write("DETALLE COMPLETO DE PRODUCTOS VENDIDOS\n")
+            informe.write("=" * 80 + "\n\n")
+            
+            # Ordenar por cantidad vendida
+            todos_productos = sorted(ventas_por_producto.items(), 
+                                   key=lambda x: x[1]['cantidad'], 
+                                   reverse=True)
+            
+            for producto, datos in todos_productos:
+                porcentaje = (datos['cantidad'] / cantidad_total_productos) * 100
+                informe.write(f"{producto}\n")
+                informe.write(f"  Cantidad: {datos['cantidad']:>4} unidades ({porcentaje:>5.1f}% del total)\n")
+                informe.write(f"  Monto:    ${datos['total']:>10,.2f}\n\n")
+            
+            informe.write("=" * 80 + "\n")
+            informe.write(f"Fin del informe - Generado el {fecha_actual}\n")
+            informe.write("=" * 80 + "\n")
+        
+        print("Informe de ventas generado exitosamente!")
+        print(f"  Archivo: informe_ventas.txt")
+        print(f"\nResumen del informe:")
+        print(f"  - Total de ventas: ${total_ventas:,.2f}")
+        print(f"  - Productos vendidos: {cantidad_total_productos} unidades")
+        print(f"  - Top 5 productos incluidos")
+        print(f"  - Análisis por familia de productos")
+        print()
+        
+        # Mostrar Top 5 en consola
+        print("Top 5 productos más vendidos:")
+        for i, (producto, datos) in enumerate(top_productos, 1):
+            print(f"  {i}. {producto}: {datos['cantidad']} unidades (${datos['total']:,.2f})")
+        print()
+        
+    except FileNotFoundError:
+        print("Error: No se encontró el archivo ventas.csv")
+    except Exception as e:
+        print(f"Error al generar el informe: {e}")
+
+generar_informe_ventas()
+
+# ============================================================================
 # MÓDULO 6 y 7: Menú Principal (WHILE) - No ejecutado en demo
 # ============================================================================
 print("MÓDULO 6 y 7: Menu Principal con bucle WHILE")
@@ -239,9 +394,11 @@ print("  - Diccionarios: Catalogo de productos, analisis de ventas")
 print("  - IF/ELIF/ELSE: Opciones de menu, filtrado de productos")
 print("  - Archivos JSON: Almacenamiento del catalogo")
 print("  - Archivos CSV: Registro de ventas")
+print("  - Archivos TXT: Generacion de informes")
 print("\nArchivos generados:")
 print("  - productos.json (30 productos)")
 print("  - ventas.csv (100+ registros)")
+print("  - informe_ventas.txt (reporte completo)")
 print("\n" + "=" * 80)
 print(" FIN DE LA DEMO ".center(80, "="))
 print("=" * 80)

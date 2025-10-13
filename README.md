@@ -1,6 +1,6 @@
 # Sistema de eCommerce - Seguridad Electrónica 🔒
 
-Trabajo final para la materia **Taller de Programación I** de la Universidad Nacional de Hurlingham (UNaHur).
+Trabajo practico para la materia **Taller de Programación I** de la Universidad Nacional de Hurlingham (UNaHur).
 
 ## Autores
 - Longo Nahuel
@@ -13,9 +13,10 @@ Trabajo final para la materia **Taller de Programación I** de la Universidad Na
 
 ---
 
-## ¿Qué es este proyecto?
+## Info del proyecto
 
-Es un sistema de comercio electrónico para una tienda de seguridad electrónica. El programa permite gestionar un catálogo de productos (cámaras, grabadoras y switches) y analizar las ventas realizadas.
+Es un sistema de eCommerce para una tienda de seguridad electrónica. 
+El programa permite gestionar un catálogo de productos (cámaras, grabadoras y switches) y analizar las ventas realizadas.
 
 Lo desarrollamos en Python usando Jupyter Notebook para poder explicar cada parte del código durante la defensa del proyecto.
 
