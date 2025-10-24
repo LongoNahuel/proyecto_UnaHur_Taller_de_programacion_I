@@ -1,5 +1,4 @@
 # -*- coding: utf-8 -*-
-from typing import List, Dict, Any
 from .catalogo import cargar_productos
 from .ventas import cargar_ventas
 from .analisis import (
@@ -8,19 +7,24 @@ from .analisis import (
     producto_mas_vendido,
 )
 
-def _imprimir_catalogo(productos: List[Dict[str, Any]]) -> None:
+def _imprimir_catalogo(productos):
+    """Muestra el catálogo completo o filtrado por consola."""
     print("\nCATÁLOGO COMPLETO\n" + "-" * 80)
     for p in productos:
-        print(f"[{p['id']:02d}] {p['codigo']} | {p['nombre']} | {p['familia']} > {p['subfamilia']} | $ {p['precio']:.2f} | stock: {p['stock']}")
+        print(
+            f"[{p['id']:02d}] {p['codigo']} | {p['nombre']} | {p['familia']} > {p['subfamilia']} "
+            f"| $ {p['precio']:.2f} | stock: {p['stock']}"
+        )
     print("-" * 80 + "\n")
 
-def _buscar_por_familia(productos: List[Dict[str, Any]], familia: str) -> List[Dict[str, Any]]:
+
+def _buscar_por_familia(productos, familia):
+    """Filtra productos por familia (insensible a mayúsculas/minúsculas)."""
     return [p for p in productos if p['familia'].strip().lower() == familia.strip().lower()]
 
+
 def run_menu():
-    """
-    Menú interactivo simple (muestra datos de archivos ya generados).
-    """
+    """Menú interactivo simple (usa datos de los archivos generados)."""
     try:
         productos = cargar_productos()
     except Exception as e:
@@ -42,13 +46,14 @@ def run_menu():
         print("3) Ver estadísticas de ventas")
         print("4) Información del sistema")
         print("0) Salir")
+
         op = input("Elegí una opción: ").strip()
 
         if op == "1":
             _imprimir_catalogo(productos)
 
         elif op == "2":
-            fam = input("Ingresá el nombre de la familia (Camaras / Grabadoras / Switch): ").strip()
+            fam = input("Ingresá el nombre de la familia (Cámaras / Grabadoras / Switch): ").strip()
             filtrados = _buscar_por_familia(productos, fam)
             if not filtrados:
                 print("No se encontraron productos para esa familia.\n")
@@ -82,6 +87,7 @@ def run_menu():
 
         else:
             print("Opción inválida.\n")
+
 
 if __name__ == "__main__":
     run_menu()

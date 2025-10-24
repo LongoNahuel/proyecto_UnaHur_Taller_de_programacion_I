@@ -1,7 +1,6 @@
 # -*- coding: utf-8 -*-
 from datetime import datetime, date
 import csv
-from typing import List, Dict, Any
 
 from .analisis import (
     calcular_venta_total,
@@ -9,11 +8,11 @@ from .analisis import (
     top_5_productos_vendidos,
 )
 
-def generar_y_exportar_reporte(ventas: List[Dict[str, Any]], export_csv_resumen: bool = True) -> None:
+def generar_y_exportar_reporte(ventas, export_csv_resumen=True):
     """
-    Genera el reporte de la consigna:
+    Genera los reportes solicitados:
       - reporte_ventas.txt (formato fijo)
-      - (extra) reporte_resumen.csv con métricas clave
+      - (opcional) reporte_resumen.csv con métricas clave
     """
     fact_total = calcular_venta_total(ventas)
     cant_unidades = sum(v['cantidad'] for v in ventas)
@@ -21,6 +20,8 @@ def generar_y_exportar_reporte(ventas: List[Dict[str, Any]], export_csv_resumen:
     top5 = top_5_productos_vendidos(ventas)
 
     fecha_reporte = date.today().strftime("%d/%m/%Y")
+
+    # TXT principal
     with open("reporte_ventas.txt", "w", encoding="utf-8") as rep:
         rep.write("--- Reporte de Ventas E-commerce ---\n\n")
         rep.write(f"Fecha del Reporte: {fecha_reporte}\n\n")
@@ -33,17 +34,19 @@ def generar_y_exportar_reporte(ventas: List[Dict[str, Any]], export_csv_resumen:
             rep.write(f"{i}. {nombre}\n")
         rep.write("\n---------------------------------------\n")
 
+    # CSV extra
     if export_csv_resumen:
         with open("reporte_resumen.csv", "w", newline="", encoding="utf-8") as f:
-            w = csv.writer(f)
-            w.writerow(["metric", "value"])
-            w.writerow(["facturacion_total", f"{fact_total:.2f}"])
-            w.writerow(["unidades_totales", cant_unidades])
-            w.writerow(["producto_mas_vendido", prod_top])
+            writer = csv.writer(f)
+            writer.writerow(["metric", "value"])
+            writer.writerow(["facturacion_total", f"{fact_total:.2f}"])
+            writer.writerow(["unidades_totales", cant_unidades])
+            writer.writerow(["producto_mas_vendido", prod_top])
             for i, nombre in enumerate(top5, 1):
-                w.writerow([f"top_{i}", nombre])
+                writer.writerow([f"top_{i}", nombre])
 
-def generar_informe_ventas_detallado(ventas: List[Dict[str, Any]], productos: List[Dict[str, Any]]) -> None:
+
+def generar_informe_ventas_detallado(ventas, productos):
     """
     Genera informe_ventas.txt (extendido) con acumulados por familia y detalle completo.
     """
@@ -51,9 +54,10 @@ def generar_informe_ventas_detallado(ventas: List[Dict[str, Any]], productos: Li
 
     total_ventas = 0.0
     cantidad_total_productos = 0
-    ventas_por_producto: Dict[str, Dict[str, Any]] = {}
-    ventas_por_familia: Dict[str, Dict[str, Any]] = {}
+    ventas_por_producto = {}
+    ventas_por_familia = {}
 
+    # Recorre las ventas y acumula datos
     for v in ventas:
         cantidad = v['cantidad']
         subtotal = v['cantidad'] * v['precio_unitario']
@@ -77,6 +81,7 @@ def generar_informe_ventas_detallado(ventas: List[Dict[str, Any]], productos: Li
     top_productos = sorted(ventas_por_producto.items(), key=lambda x: x[1]['cantidad'], reverse=True)[:5]
     fecha_actual = datetime.now().strftime("%d/%m/%Y %H:%M:%S")
 
+    # Escribe el informe detallado
     with open('informe_ventas.txt', 'w', encoding='utf-8') as informe:
         informe.write("=" * 80 + "\n")
         informe.write("INFORME DE VENTAS - SISTEMA eCOMMERCE\n".center(80))

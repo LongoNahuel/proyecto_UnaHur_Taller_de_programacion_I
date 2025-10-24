@@ -1,10 +1,9 @@
 # -*- coding: utf-8 -*-
 import json
-from typing import List, Dict, Any
 
 CATALOGO_FILE = "productos.json"
 
-def crear_catalogo_productos() -> Dict[str, List[Dict[str, Any]]]:
+def crear_catalogo_productos():
     """Crea un catálogo con 30 productos y lo guarda en productos.json."""
     catalogo = {
         "productos": [
@@ -45,11 +44,14 @@ def crear_catalogo_productos() -> Dict[str, List[Dict[str, Any]]]:
             {"id": 30, "codigo": "NSW5110-24GT4GP-IN", "nombre": "Switch PoE 24 Puertos Enterprise", "familia": "Switch", "subfamilia": "Switch PoE", "precio": 125000.00, "stock": 6}
         ]
     }
+
     with open(CATALOGO_FILE, 'w', encoding='utf-8') as archivo:
         json.dump(catalogo, archivo, indent=4, ensure_ascii=False)
+
     return catalogo
 
-def cargar_productos() -> List[Dict[str, Any]]:
-    """Retorna la lista de productos desde productos.json."""
+
+def cargar_productos():
+    """Carga y retorna la lista de productos desde productos.json."""
     with open(CATALOGO_FILE, 'r', encoding='utf-8') as archivo:
         return json.load(archivo)['productos']
