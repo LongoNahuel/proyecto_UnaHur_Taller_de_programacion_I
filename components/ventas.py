@@ -5,10 +5,6 @@ import random
 VENTAS_FILE = "ventas.csv"
 
 def generar_ventas(catalogo, cantidad_ventas=120):
-    """
-    Genera un archivo ventas.csv con 5 columnas:
-    fecha, id_producto, producto, cantidad, precio_unitario
-    """
     productos = catalogo['productos']
     ventas = []
 
@@ -32,7 +28,6 @@ def generar_ventas(catalogo, cantidad_ventas=120):
 
 
 def cargar_ventas(ruta_archivo=VENTAS_FILE):
-    """Carga ventas.csv y convierte cantidad→int y precio_unitario→float."""
     ventas = []
 
     with open(ruta_archivo, 'r', encoding='utf-8') as f:

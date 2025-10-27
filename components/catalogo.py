@@ -4,7 +4,6 @@ import json
 CATALOGO_FILE = "productos.json"
 
 def crear_catalogo_productos():
-    """Crea un catálogo con 30 productos y lo guarda en productos.json."""
     catalogo = {
         "productos": [
             # Cámaras IP
@@ -52,6 +51,5 @@ def crear_catalogo_productos():
 
 
 def cargar_productos():
-    """Carga y retorna la lista de productos desde productos.json."""
     with open(CATALOGO_FILE, 'r', encoding='utf-8') as archivo:
         return json.load(archivo)['productos']

@@ -8,7 +8,6 @@ from .analisis import (
 )
 
 def _imprimir_catalogo(productos):
-    """Muestra el catálogo completo o filtrado por consola."""
     print("\nCATÁLOGO COMPLETO\n" + "-" * 80)
     for p in productos:
         print(
@@ -19,12 +18,10 @@ def _imprimir_catalogo(productos):
 
 
 def _buscar_por_familia(productos, familia):
-    """Filtra productos por familia (insensible a mayúsculas/minúsculas)."""
     return [p for p in productos if p['familia'].strip().lower() == familia.strip().lower()]
 
 
 def run_menu():
-    """Menú interactivo simple (usa datos de los archivos generados)."""
     try:
         productos = cargar_productos()
     except Exception as e:
