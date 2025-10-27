@@ -26,7 +26,6 @@ def generar_ventas(catalogo, cantidad_ventas=120):
 
     return ventas
 
-
 def cargar_ventas(ruta_archivo=VENTAS_FILE):
     ventas = []
 

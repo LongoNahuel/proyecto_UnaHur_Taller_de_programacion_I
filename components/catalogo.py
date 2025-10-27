@@ -49,7 +49,6 @@ def crear_catalogo_productos():
 
     return catalogo
 
-
 def cargar_productos():
     with open(CATALOGO_FILE, 'r', encoding='utf-8') as archivo:
         return json.load(archivo)['productos']

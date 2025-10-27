@@ -38,7 +38,6 @@ def generar_y_exportar_reporte(ventas, export_csv_resumen=True):
             for i, nombre in enumerate(top5, 1):
                 writer.writerow([f"top_{i}", nombre])
 
-
 def generar_informe_ventas_detallado(ventas, productos):
     productos_dict = {p['nombre']: p for p in productos}
 

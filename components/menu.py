@@ -16,10 +16,8 @@ def _imprimir_catalogo(productos):
         )
     print("-" * 80 + "\n")
 
-
 def _buscar_por_familia(productos, familia):
     return [p for p in productos if p['familia'].strip().lower() == familia.strip().lower()]
-
 
 def run_menu():
     try:
@@ -84,7 +82,6 @@ def run_menu():
 
         else:
             print("Opción inválida.\n")
-
 
 if __name__ == "__main__":
     run_menu()
