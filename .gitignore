@@ -1,0 +1,14 @@
+# Entorno virtual
+venv/
+.venv/
+
+# Caché de Python
+__pycache__/
+*.pyc
+
+# Archivos que genera main.py
+productos.json
+ventas.csv
+reporte_ventas.txt
+reporte_resumen.csv
+informe_ventas.txt
